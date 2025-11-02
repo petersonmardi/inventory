@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block head %}
+  {{ super() }}
+  
+  <style>
+    .tag-badge {
+      margin-right: 5px;
+    }
+  </style>
+{% endblock %}
+
+{% block title %}
+  Inventory Management System
+{% endblock %}
+
+{% block content %}
+<div class="w-50 d-flex flex-column mx-auto mt-5">
+    <form action="{{ url_for('add_item.add_item') }}" method="post">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                            <label for="itemName" class="form-label">Item Name</label>
+                            <input type="text" class="form-control" id="itemName" placeholder="e.g., Wireless Mouse X10">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemSKU" class="form-label">SKU</label>
+                            <input type="text" class="form-control" id="itemSKU" placeholder="e.g., WMX10-ABC-123">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="itemCategory" class="form-label">Category</label>
+                            <select class="form-select" id="itemCategory">
+                                <option selected>Choose...</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="apparel">Apparel</option>
+                                <option value="home-goods">Home Goods</option>
+                                <option value="office-supplies">Office Supplies</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemSubcategory" class="form-label">Subcategory</label>
+                            <select class="form-select" id="itemSubcategory">
+                                {% for row in data %}
+                                    <option value="{{ row['subcategory'] }}">{{ row['subcategory'] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="itemBarcode" class="form-label">Barcode</label>
+                            <input type="text" class="form-control" id="itemBarcode" placeholder="e.g., 1234567890123">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="itemSupplier" class="form-label">Supplier</label>
+                            <input type="text" class="form-control" id="itemSupplier" placeholder="e.g., Tech Solutions Inc.">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="currentStock" class="form-label">Current Stock</label>
+                            <input type="number" class="form-control" id="currentStock" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="reorderPoint" class="form-label">Reorder Point</label>
+                            <input type="number" class="form-control" id="reorderPoint" value="10" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="unitPrice" class="form-label">Unit Price</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="unitPrice" step="0.01" value="0.00" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="itemDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="itemDescription" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="itemImage" class="form-label">Product Image</label>
+                        <input class="form-control" type="file" id="itemImage">
+                    </div>
+                    <div class="modal-footer gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save Item</button>
+                    </div>
+    </form>
+</div>
+{% endblock %}

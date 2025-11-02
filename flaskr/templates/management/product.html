@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block head%}
+  {{  super() }}
+{% endblock %}
+
+{% block title %} Inventory Management {% endblock %}
+
+{% block content %}
+  <h2 class="my-3">Inventory</h2>
+
+  {% if g.user %}
+      <button class="btn btn-primary mb-3" type="button" value="New">
+        <a class="nav-link" href="{{ url_for('index.add_category_subcategory')}}">Add</a>
+      </button>
+  {% endif %}
+  <!-- {% if g.user %}
+      <button class="btn btn-primary mb-3" type="button" value="New">
+        <a class="nav-link" href="{{ url_for('add_item.add_item')}}">New Product</a>
+      </button>
+  {% endif %} -->
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Categories</th>
+        <th>Subcategories</th>
+        <th>Item name</th>
+        <th>Description</th>
+        <th>Barcode</th>
+        <th>Size</th>
+        <th>Color</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Discount</th>
+            {% if g.user %}
+            <th class="text-primary">Edit</th>
+            <th class="text-danger">Delete</th>
+            {% endif %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data %}
+      <tr>
+        <td>{{ row["category"] }}</td>
+        <td>{{ row["subcategory"] }}</td>
+        <td>{{ row["product"] }}</td>
+        <td>{{ row["description"] }}</td>
+        <td>{{ row["barcode"] }}</td>
+        <td>{{ row["size"] }} or size</td>
+        <td>{{ row["color"] }} or color</td>
+        <td>{{ row["price"] }} or price</td>
+        <td>{{ row["stock"] }} or stock</td>
+        <td>{{ row["discount"] }} or discount</td>
+            {% if g.user %}
+            <td><a class="nav-link" href="{{ url_for('update.update', id=row['id']) }}">Edit</a></td>
+            <td><a class="nav-link" href="{{ url_for('delete.delete', id=row['id']) }}">Delete</a></td>
+            {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+
+  
+<h2 class="mb-4">Current Inventory</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Product List</h5>
+        <!-- <a href="{{ url_for('add_item.add_item') }}">  -->
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addItemModal">
+                <i class="bi bi-plus-circle me-1"></i> Add New Item
+            </button>
+        <!-- </a> -->
+    </div>
+    <div class="card-body">
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-4 mb-2 mb-md-0">
+                <input type="text" class="form-control" placeholder="Search by name, SKU..." aria-label="Search Inventory">
+            </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <select class="form-select" aria-label="Category filter">
+                    <option selected>All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="apparel">Apparel</option>
+                    <option value="home-goods">Home Goods</option>
+                    <option value="office-supplies">Office Supplies</option>
+                </select>
+            </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <select class="form-select" aria-label="Supplier filter">
+                    <option selected>All Suppliers</option>
+                    <option value="supplier-a">Supplier A</option>
+                    <option value="supplier-b">Supplier B</option>
+                    <option value="supplier-c">Supplier C</option>
+                </select>
+            </div>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <select class="form-select" aria-label="Status filter">
+                    <option selected>All Status</option>
+                    <option value="in-stock">In Stock</option>
+                    <option value="low-stock">Low Stock</option>
+                    <option value="out-of-stock">Out of Stock</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-secondary w-100"><i class="bi bi-funnel me-1"></i> Apply Filters</button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <!-- <th scope="col">Image</th> -->
+                        <th scope="col">Item name</th>
+                        <!-- <th scope="col">SKU</th> -->
+                        <th scope="col">Category</th>
+                        <th scope="col">Subcategory</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Barcode</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                        <tr>
+                            <th scope="row">{{ row["id"] }}</th>
+                            <!-- <td><img src="#" alt="Product Image" class="img-fluid rounded"></td> -->
+                            <td>{{ row["product"] }}</td>
+                            <!-- <td>SKU-WMX10</td> -->
+                            <td>{{ row["category"] }}</td>
+                            <td>{{ row["subcategory"] }}</td>
+                            <td>{{ row["description"] }}</td>
+                            <td>{{ row["barcode"] }}</td>
+                            <td><span class="fw-bold">150</span></td>
+                            <td>$25.00</td>
+                            <td><span class="badge bg-success badge-pill">In Stock</span></td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <button type="button" class="btn btn-sm btn-info text-white"><i class="bi bi-eye"></i></button>
+                                    {% if g.user %}
+                                        <a href="{{ url_for('update.update', id=row['id']) }}" type="button" class="btn btn-sm btn-warning text-white"><i class="bi bi-pencil"></i></a>
+                                        <a href="{{ url_for('delete.delete', id=row['id']) }}"  type="button" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<div class="modal fade" id="addItemModal" tabindex="-1" aria-labelledby="addItemModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addItemModalLabel">Add New Inventory Item</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ url_for('add_item.add_item') }}" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="itemName" class="form-label">Item Name</label>
+                            <input type="text" class="form-control" id="itemName" placeholder="e.g., Wireless Mouse X10">
+                        </div>
+                        <!-- <div class="col-md-6">
+                            <label for="itemSKU" class="form-label">SKU</label>
+                            <input type="text" class="form-control" id="itemSKU" placeholder="e.g., WMX10-ABC-123">
+                        </div> -->
+                    </div>
+                    <div class="row mb-3">
+                        <!-- <div class="col-md-6" deactivated>
+                            <label for="itemCategory" class="form-label">Category</label>
+                            <select class="form-select" id="itemCategory">
+                                <option selected>Choose...</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="apparel">Apparel</option>
+                                <option value="home-goods">Home Goods</option>
+                                <option value="office-supplies">Office Supplies</option>
+                            </select>
+                        </div> -->
+                        <div class="col-md-6">
+                            <label for="itemSubcategory" class="form-label">Subcategory</label>
+                            <select class="form-select" id="itemSubcategory">
+                                {% for row in data %}
+                                    <option value="{{ row['subcategory'] }}">{{ row['subcategory'] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="itemBarcode" class="form-label">Barcode</label>
+                            <input type="text" class="form-control" id="itemBarcode" placeholder="e.g., 1234567890123">
+                        </div>
+                        <!-- <div class="col-md-6">
+                            <label for="itemSupplier" class="form-label">Supplier</label>
+                            <input type="text" class="form-control" id="itemSupplier" placeholder="e.g., Tech Solutions Inc.">
+                        </div> -->
+                    </div>
+                    <!-- <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="currentStock" class="form-label">Current Stock</label>
+                            <input type="number" class="form-control" id="currentStock" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="reorderPoint" class="form-label">Reorder Point</label>
+                            <input type="number" class="form-control" id="reorderPoint" value="10" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="unitPrice" class="form-label">Unit Price</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="unitPrice" step="0.01" value="0.00" min="0">
+                            </div>
+                        </div>
+                    </div> -->
+                    <div class="mb-3">
+                        <label for="itemDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="itemDescription" rows="3"></textarea>
+                    </div>
+                    <!-- <div class="mb-3">
+                        <label for="itemImage" class="form-label">Product Image</label>
+                        <input class="form-control" type="file" id="itemImage">
+                    </div> -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

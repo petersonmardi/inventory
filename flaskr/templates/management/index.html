@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block head%}
+  {{  super() }}
+{% endblock %}
+
+{% block title %} Inventory Management {% endblock %}
+
+{% block content %}
+<h2 class="my-3">Inventory Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase fw-bold mb-1">Total Stock Value</div>
+                        <div class="h3 mb-0">$154,230.50</div>
+                    </div>
+                    <i class="bi bi-currency-dollar fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase fw-bold mb-1">Total Items</div>
+                        <div class="h3 mb-0">1,289</div>
+                    </div>
+                    <i class="bi bi-boxes fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase fw-bold mb-1">Low Stock Alerts</div>
+                        <div class="h3 mb-0">27</div>
+                    </div>
+                    <i class="bi bi-exclamation-triangle fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-uppercase fw-bold mb-1">Out of Stock</div>
+                        <div class="h3 mb-0">5</div>
+                    </div>
+                    <i class="bi bi-x-circle fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-white fw-bold">Stock Levels by Category</div>
+            <div class="card-body">
+                <canvas id="stockLevelChart"></canvas>
+                <p class="text-muted text-center mt-3">
+                    <em>(Chart.js or similar library would render here)</em>
+                    <img src="#" class="img-fluid" alt="Stock Level Chart Placeholder">
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow">
+            <div class="card-header bg-white fw-bold">Recent Inventory Activity</div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-success me-2">IN</span> Added 10x "Wireless Mouse"
+                        </div>
+                        <small class="text-muted">2 mins ago</small>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-info me-2">OUT</span> Shipped 5x "Gaming Keyboard"
+                        </div>
+                        <small class="text-muted">30 mins ago</small>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-warning me-2">LOW</span> "USB-C Hub" is low on stock
+                        </div>
+                        <small class="text-muted">1 hour ago</small>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-danger me-2">OUT</span> "External SSD 1TB" out of stock
+                        </div>
+                        <small class="text-muted">3 hours ago</small>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="badge bg-success me-2">IN</span> Received 20x "HDMI Cable 2m"
+                        </div>
+                        <small class="text-muted">yesterday</small>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
